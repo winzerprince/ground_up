@@ -57,17 +57,27 @@ done
 shift $((OPTIND - 1))
 file="$1"
 
+paths=($(getOut $file))
+
 if [[ "$obj_only" == false && "$run_after" == false ]]; then
-  echo "assemble obj and link"
+  as "$file" -o "${paths[0]}"
+  ld "${paths[0]}" -o "${paths[1]}"
+  echo "assembled ${paths[0]}"
+  echo "linked ${paths[1]}"
   exit
 fi
 
 if [[ "$obj_only" == true ]]; then
-  echo "assemble obj "
+  as "$file" -o "${paths[0]}"
+  echo "assembled ${paths[0]} "
   exit
 fi
 
 if [[ "$run_after" == true ]]; then
-  echo "assemble obj, link and run after "
+  as "$file" -o "${paths[0]}"
+  ld "${paths[0]}" -o "${paths[1]}"
+  echo "${paths[1]}"
+
+  "${paths[1]}"
   exit
 fi
