@@ -26,7 +26,7 @@ _start:
 start_loop:
 #  cmpl $0, %eax                   # Check to see if the end is reached
 #  je loop_exit                    # If end is reached, jump to the loop_exit section
-# incl %edi                       # Load next value
+   incl %edi                       # Load next value
 #  movl data_items(,%edi,4), %eax  
 #  cmpl %ebx, %eax                 # Compare values
 #  jle start_loop                  # Jump to the start of this loop if the new value isn't bigger

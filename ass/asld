@@ -1,0 +1,27 @@
+#!/usr/bin/bash
+
+# OVERVIEW:
+# This program is used to assemble and link .s files in this repo
+# The following file types are expected in the following folders in the root of the repo
+# assembly(.s) - ./ass
+# object(.o) - ./obj
+# binary = ./bin
+#
+# INPUT:
+# .s file to assemble and or link
+# optional flag to specify an option
+#
+# #OUTPUT:
+# object and or binary file
+# Results of run program if specified by flag
+#
+
+obj='../obj'
+bin='../bin'
+ass='../ass'
+
+if [ -f $obj ]; then
+  echo "object found"
+else
+  echo "nope"
+fi
