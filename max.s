@@ -37,5 +37,5 @@ start_loop:
 
 loop_exit:                        # Exit the loop, %ebx is the status code and is the maximum number
   movl $1, %eax                   # 1 is the syscall for exit()
-  int 0x80                        # Interupt to let kernel take over and handle syscall
+  int $0x80                        # Interupt to let kernel take over and handle syscall
   
