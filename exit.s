@@ -21,7 +21,7 @@ movl $1, %eax
               #  number (system call) for exiting 
               # a program 
 
-movl $0, %ebx 
+movl $1, %ebx 
               # this is the status number we will return to the operating system. 
               # Change this around and it will return different things to # echo $? 
 
