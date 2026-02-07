@@ -15,13 +15,59 @@
 # object and or binary file
 # Results of run program if specified by flag
 #
+# checkDir
+# if directory is fine assemble and link base on flags
 
 obj='../obj'
 bin='../bin'
 ass='../ass'
 
-if [ -f $obj ]; then
-  echo "object found"
-else
-  echo "nope"
+# Validate the directory structure
+checkDir() {
+  for dir in "$obj" "$bin" "$ass"; do
+    if [ -d "$dir" ]; then
+      echo "$dir found" # > /dev/null
+    else
+      echo "$dir not found"
+    fi
+  done
+}
+
+# Return output paths for obj and bin files as list
+getOut() {
+  local list=("$obj/${1%?}o" "$bin/${1:0:-2}")
+  echo "${list[@]}"
+
+}
+
+obj_only=false
+run_after=false
+
+while getopts "ro" opt; do
+  case $opt in
+  r) run_after=true ;;
+  o) obj_only=true ;;
+  \?)
+    echo "Invalid option: -$OPTARG" >&2
+    exit
+    ;;
+  esac
+done
+
+shift $((OPTIND - 1))
+file="$1"
+
+if [[ "$obj_only" == false && "$run_after" == false ]]; then
+  echo "assemble obj and link"
+  exit
+fi
+
+if [[ "$obj_only" == true ]]; then
+  echo "assemble obj "
+  exit
+fi
+
+if [[ "$run_after" == true ]]; then
+  echo "assemble obj, link and run after "
+  exit
 fi
